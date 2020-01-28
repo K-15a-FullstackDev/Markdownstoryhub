@@ -10,6 +10,11 @@ app.use(express.json());
 const authRouter = require("./routes/auth");
 app.use("/auth", authRouter);
 
+const { requireAuth } = require("./middleware/requireAuth");
+app.get("/me", requireAuth, (req, res) => {
+  res.json({ ok: true, user: req.user });
+});
+
 // healthcheck
 app.get("/health", (_req, res) => {
   res.json({ status: "ok", time: new Date().toISOString() });
