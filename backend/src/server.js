@@ -15,6 +15,9 @@ app.get("/me", requireAuth, (req, res) => {
   res.json({ ok: true, user: req.user });
 });
 
+const postsRouter = require("./routes/posts");
+app.use("/posts", postsRouter);
+
 // healthcheck
 app.get("/health", (_req, res) => {
   res.json({ status: "ok", time: new Date().toISOString() });
