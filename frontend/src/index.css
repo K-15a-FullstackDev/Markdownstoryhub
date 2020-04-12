@@ -1,0 +1,16 @@
+body {
+  margin: 0;
+}
+a {
+  text-decoration: none;
+  color: #0366d6;
+}
+a:hover {
+  text-decoration: underline;
+}
+input,
+textarea,
+select,
+button {
+  padding: 6px;
+}
